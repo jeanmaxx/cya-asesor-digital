@@ -6,6 +6,15 @@
   const toggle = dock.querySelector('.v2-contact-toggle');
   const menu = document.getElementById('v2-contact-menu');
   const primary = document.getElementById('whatsapp-primary');
+  const portrait = document.getElementById('advisor-photo');
+  const backupPortrait = '/assets/asesor-v2-emmanuel.jpg';
+  function restorePortrait() {
+    if (portrait.getAttribute('src') !== backupPortrait) portrait.src = backupPortrait;
+  }
+  // The profile photo takes priority; use the supplied portrait if its storage object is missing.
+  portrait.addEventListener('error', restorePortrait);
+  if (portrait.complete && !portrait.naturalWidth) restorePortrait();
+
   const coverageLink = nav.querySelector('[href="#cobertura"]');
   const navLinks = Array.from(nav.querySelectorAll('a'));
 
