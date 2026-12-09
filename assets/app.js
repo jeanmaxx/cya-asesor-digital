@@ -118,6 +118,7 @@ function applyProfile(profile) {
   $('advisor-role').textContent = role;
   $('ally-label').textContent = profile.ally_label || 'Asesor Aliado';
   $('advisor-bio').textContent = profile.bio || '';
+  if ($('advisor-company')) $('advisor-company').textContent = profile.company_name || 'Casillas & Asociados';
   $('advisor-photo').src = photo;
   $('advisor-photo').alt = fullName ? `Fotografía de ${fullName}` : 'Fotografía de perfil';
   $('brand-logo').src = logo;
@@ -135,10 +136,10 @@ function applyProfile(profile) {
   if ($('closing-kicker')) $('closing-kicker').textContent = profile.closing_kicker || 'Orientación inicial';
   if ($('closing-title')) $('closing-title').textContent = profile.closing_title || 'Cuéntame tu caso';
   if ($('closing-text')) $('closing-text').textContent = profile.closing_text || '';
-  if ($('whatsapp-closing')) $('whatsapp-closing').textContent = profile.closing_cta || 'Escribirme por WhatsApp';
+  if ($('whatsapp-closing') && !$('whatsapp-closing').classList.contains('v2-contact-row')) $('whatsapp-closing').textContent = profile.closing_cta || 'Escribirme por WhatsApp';
 
   if (whatsappIconData) {
-    $('whatsapp-icon').src = whatsappIconData;
+    if ($('whatsapp-icon')) $('whatsapp-icon').src = whatsappIconData;
     $('floating-whatsapp-icon').src = whatsappIconData;
   }
 
@@ -159,6 +160,8 @@ function applyProfile(profile) {
   if (phoneDigits) {
     $('call-link').href = `tel:+${phoneDigits}`;
     $('call-link').title = displayPhone(profile.phone);
+    const callLabel = $('call-link').querySelector('strong');
+    if (callLabel) callLabel.textContent = displayPhone(profile.phone);
     $('call-link').classList.remove('is-hidden');
   } else {
     $('call-link').href = '#';
@@ -166,8 +169,9 @@ function applyProfile(profile) {
   }
 
   const instagram = $('instagram-link');
-  if (profile.instagram_url) {
-    instagram.href = profile.instagram_url;
+  const instagramUrl = instagram.dataset.profileUrl || profile.instagram_url;
+  if (instagramUrl) {
+    instagram.href = instagramUrl;
     instagram.classList.remove('is-hidden');
   } else {
     instagram.classList.add('is-hidden');
