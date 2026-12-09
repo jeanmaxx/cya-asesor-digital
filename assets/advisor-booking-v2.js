@@ -143,8 +143,19 @@ function renderCoverage() {
   const tabs = coverageSection.querySelector('#ttd-state-tabs');
   const chips = coverageSection.querySelector('#ttd-city-chips');
 
+  let activeState = null;
   function activateState(state) {
-    tabs.querySelectorAll('button').forEach(b => b.classList.toggle('is-active', b.dataset.state === state));
+    if (state === activeState) return;
+    if (activeState !== null) {
+      selectedLocation = null;
+      selectedSlot = null;
+      const result = coverageSection.querySelector('#ttd-city-result');
+      result.classList.add('ttd-hidden');
+      result.replaceChildren();
+      bookingSection?.classList.add('ttd-hidden');
+    }
+    activeState = state;
+    tabs.querySelectorAll('button').forEach(button => setCoverageSelection(button, button.dataset.state === state));
     chips.replaceChildren();
     (grouped.get(state) || [])
       .sort((a, b) => (a.city || a.name).localeCompare(b.city || b.name, 'es'))
@@ -152,6 +163,7 @@ function renderCoverage() {
         const b = document.createElement('button');
         b.type = 'button';
         b.className = 'ttd-city-chip';
+        setCoverageSelection(b, false);
         b.textContent = loc.city || loc.name;
         b.onclick = () => selectLocation(loc, b);
         chips.appendChild(b);
@@ -170,10 +182,15 @@ function renderCoverage() {
   activateState(states.includes('Querétaro') ? 'Querétaro' : states[0]);
 }
 
+function setCoverageSelection(button, selected) {
+  button.classList.toggle('is-active', selected);
+  button.setAttribute('aria-pressed', String(selected));
+}
+
 function selectLocation(loc, button) {
   selectedLocation = loc;
   selectedSlot = null;
-  coverageSection.querySelectorAll('.ttd-city-chip').forEach(x => x.classList.toggle('is-active', x === button));
+  coverageSection.querySelectorAll('.ttd-city-chip').forEach(x => setCoverageSelection(x, x === button));
   const modes = locationModes(loc);
   const result = coverageSection.querySelector('#ttd-city-result');
   const office = !!loc.has_physical_office;
