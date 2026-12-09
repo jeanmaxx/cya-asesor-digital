@@ -3,6 +3,8 @@
   const hero = document.querySelector('.hero');
   const nav = document.querySelector('.v2-tabs');
   const dock = document.querySelector('.v2-dock');
+  const mobileLayout = window.matchMedia?.('(max-width: 630px)');
+  const services = document.getElementById('servicios');
   const toggle = dock.querySelector('.v2-contact-toggle');
   const menu = document.getElementById('v2-contact-menu');
   const primary = document.getElementById('whatsapp-primary');
@@ -109,10 +111,25 @@
     updateScroll();
   }
 
+  function mobileDockNeeded() {
+    const top = window.visualViewport?.offsetTop || 0;
+    const bottom = top + (window.visualViewport?.height || innerHeight);
+    // Keep the shortcut off the introduction/form and out of the way of the contact list.
+    // A service's generic «Quiero recibir información» link is not a direct contact label.
+    const directContacts = [composer, primary, document.querySelector('.v2-hero-secondary[data-contact-action="call-link"]'),
+      actionTarget('call-link'), actionTarget('whatsapp-closing')];
+    const visible = directContacts.some(element => {
+      if (!element || !element.getClientRects().length) return false;
+      const bounds = element.getBoundingClientRect();
+      return bounds.top < bottom && bounds.bottom > top;
+    });
+    return services.getBoundingClientRect().top < bottom && !visible;
+  }
+
   function updateScroll() {
     if (body.classList.contains('profile-loading') || !nav.isConnected) return;
-    const showDock = !!actionTarget('whatsapp-primary');
-    dock.hidden = !showDock;
+    const showDock = !!actionTarget('whatsapp-primary') && (!mobileLayout?.matches || mobileDockNeeded());
+    if (dock.hidden === showDock) dock.hidden = !showDock;
     if (!showDock && !menu.hidden) setMenu(false);
     const threshold = Math.max(100, nav.getBoundingClientRect().bottom + 32);
     let current = navLinks[0];
@@ -161,7 +178,12 @@
   });
   addEventListener('scroll', updateScroll, { passive: true });
   addEventListener('resize', updateScroll);
+  window.visualViewport?.addEventListener('resize', updateScroll);
+  window.visualViewport?.addEventListener('scroll', updateScroll, { passive: true });
   if (portrait.complete && portrait.naturalWidth) chatPortrait.src = portrait.src;
-  if (window.ResizeObserver) new ResizeObserver(queueUpdate).observe(hero);
+  if (window.ResizeObserver) {
+    const observer = new ResizeObserver(queueUpdate);
+    [hero, composer, services, document.getElementById('contacto')].forEach(section => observer.observe(section));
+  }
   updateAfterRender();
 })();
