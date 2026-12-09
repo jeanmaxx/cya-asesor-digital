@@ -3,6 +3,11 @@ const form = document.getElementById('inquiry');
 const message = document.getElementById('message');
 const contact = document.getElementById('contacto');
 let topic = '';
+const prompts = {
+  'TTD': 'Me gustaría tener una tarjeta digital para…',
+  'CRM': 'Me gustaría conocer el CRM para mi equipo…',
+  'ALVA Nutri': 'Me gustaría conocer cómo funciona ALVA Nutri…'
+};
 const allTopics = [...document.querySelectorAll('[data-topic]')];
 for (const button of allTopics) {
   button.addEventListener('click', () => {
@@ -12,7 +17,7 @@ for (const button of allTopics) {
     for (const chip of allTopics.filter(item => item.hasAttribute('aria-pressed'))) {
       chip.setAttribute('aria-pressed', String(chip.dataset.topic === topic));
     }
-    message.placeholder = topic === 'ALVA Nutri' ? 'Me gustaría conocer cómo funciona ALVA Nutri…' : 'Cuéntame un poco de tu proyecto…';
+    message.placeholder = prompts[topic] || 'Cuéntame un poco de tu proyecto…';
     if (product) {
       contact.scrollIntoView({block:'start'});
       message.focus({preventScroll:true});
