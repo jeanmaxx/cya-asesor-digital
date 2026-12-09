@@ -1,9 +1,8 @@
 const preferredOrder=['Querétaro','Hidalgo','Guanajuato'];
-let activeState='Querétaro';
 let scheduled=false;
 let observer=null;
 
-function stateName(group){return group.querySelector('.ttd-state-head strong')?.textContent?.trim()||''}
+function stateName(group){return group.dataset.stateName||group.querySelector('.ttd-state-head strong')?.textContent?.trim()||''}
 function setOpen(group,open){
   group.classList.toggle('is-collapsed',!open);
   const head=group.querySelector('.ttd-state-head');
@@ -32,8 +31,8 @@ function openOnly(group){
   const root=group.parentElement;if(!root)return;
   const wasOpen=!group.classList.contains('is-collapsed');
   getGroups(root).forEach(g=>setOpen(g,false));
-  if(wasOpen){activeState='';return}
-  activeState=stateName(group);setOpen(group,true);
+  if(wasOpen){root.dataset.coverageActiveState='';return}
+  root.dataset.coverageActiveState=stateName(group);setOpen(group,true);
 }
 function decorateGroup(group){
   const head=group.querySelector('.ttd-state-head');if(!head)return;
@@ -48,14 +47,18 @@ function enhance(){
   const root=document.getElementById('ttd-locations-admin');if(!root)return;
   let groups=getGroups(root);if(!groups.length)return;
   groups=ensureOrder(root,groups);
-  if(activeState&&!groups.some(g=>stateName(g)===activeState))activeState='';
-  if(!activeState)activeState=stateName(groups[0]);
+  let activeState=root.dataset.coverageActiveState;
+  if(activeState!==''&&!groups.some(g=>stateName(g)===activeState)){
+    activeState=stateName(groups[0]);
+    root.dataset.coverageActiveState=activeState;
+  }
   groups.forEach(g=>{decorateGroup(g);setOpen(g,stateName(g)===activeState)});
 }
 function schedule(){if(scheduled)return;scheduled=true;requestAnimationFrame(()=>setTimeout(enhance,0))}
 function bindRoot(root){
   if(root.dataset.coverageAccordionBound==='1')return;
   root.dataset.coverageAccordionBound='1';
+  root.addEventListener('ttd:coverage-state',enhance);
   root.addEventListener('click',e=>{
     const head=e.target.closest('.ttd-state-head');
     if(!head||!root.contains(head))return;
@@ -71,6 +74,7 @@ function bindRoot(root){
 }
 function init(){
   const root=document.getElementById('ttd-locations-admin');if(!root){setTimeout(init,120);return}
+  if(root.dataset.coverageAccordionBound==='1')return;
   bindRoot(root);enhance();
   observer=new MutationObserver(schedule);
   observer.observe(root,{childList:true,subtree:false});
