@@ -24,3 +24,5 @@
   Cache-Control: no-cache, no-store, must-revalidate
 /assets/ttd-other-route.js
   Cache-Control: no-cache, no-store, must-revalidate
+/asesores/v2/
+  X-Robots-Tag: noindex, follow

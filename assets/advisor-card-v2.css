@@ -1,0 +1,89 @@
+/* Variant only: existing advisor, contact and booking modules remain authoritative. */
+body.advisor-v2 {
+  --v2-width: 880px;
+  --v2-title: Georgia, "Times New Roman", serif;
+  background: var(--paper, #f7f5f0);
+}
+.advisor-v2 .v2-page { width: min(calc(100% - 28px), var(--v2-width)); margin: 22px auto 0; }
+.advisor-v2 .hero {
+  min-height: 0; padding: 20px clamp(16px,4vw,32px) 25px; border-radius: 28px;
+  background: radial-gradient(ellipse at 74% 4%, #243e5a 0%, transparent 55%),
+    linear-gradient(150deg,#122c48,#091b31 74%);
+  box-shadow: 0 16px 45px #091b312d;
+}
+.advisor-v2 .hero-top { width: 100%; justify-content: flex-end; min-height: 44px; }
+.advisor-v2 .hero .brand-lockup { max-width: 100%; align-items: center; flex-wrap: nowrap; gap: 10px; }
+.advisor-v2 .hero #brand-logo { height: 60px !important; width: auto !important; max-width: min(43vw,136px) !important; }
+.advisor-v2 .hero .portrait-wrap { margin: 12px auto 0 !important; }
+.advisor-v2.vi4-advisor #vi4-advisor-stage {
+  flex-direction: column !important; justify-content: center !important;
+  gap: 6px !important; margin: -22px auto 10px; width: calc(100% - 42px);
+}
+.advisor-v2 .hero h1 { font: 700 clamp(1.76rem, 4.7vw, 3rem)/1.12 var(--v2-title); letter-spacing: -.025em; text-wrap: balance; }
+.advisor-v2 .hero h1 span { display: inline; }
+.advisor-v2 .hero h1 span + span::before { content: " "; white-space: pre; }
+.advisor-v2 .hero .eyebrow { margin-top: 12px; color: #f0dca9; }
+.advisor-v2 .hero__subtitle { margin: 12px 0 17px; max-width: 52ch; }
+.advisor-v2 .trust-strip { padding: 13px 0 3px; margin: 0 0 14px; }
+.advisor-v2 .trust-strip span:empty { display: none; }
+.advisor-v2 .hero .btn--whatsapp { min-height: 48px; width: min(100%,320px); color: white; background: #147b40; }
+.advisor-v2 .hero .btn--whatsapp:hover { background:#116b38; }
+.advisor-v2 .v2-tabs {
+  position: sticky; top: 8px; z-index: 15; display:flex; gap: 4px; margin: 14px 0 0; padding: 5px;
+  background: var(--surface,#fff); border: 1px solid var(--line); border-radius: 999px;
+  box-shadow:0 7px 23px #091b3117;
+}
+.advisor-v2 [hidden] { display: none !important; }
+.advisor-v2 .v2-tabs a {
+  flex:1; display: grid; place-items:center; min-height: 44px; padding:6px; border-radius: 999px;
+  text-align:center; color:var(--ink); font-weight:750; font-size:.91rem; text-decoration:none;
+}
+.advisor-v2 .v2-tabs a[aria-current] { background:var(--navy,#0e223d); color:#fff; }
+html[data-theme="dark"] .advisor-v2 .v2-tabs a[aria-current] { background:#e8cf93; color:#20180b; }
+.advisor-v2 #servicios, .advisor-v2 #cobertura, .advisor-v2 #contacto { scroll-margin-top: 78px; }
+.advisor-v2 .services { padding: 28px 0; }
+.advisor-v2 .section-heading h2, .advisor-v2 .closing-card h2, .advisor-v2 .ttd-advisor-section-head h2 { font-family: var(--v2-title); }
+.advisor-v2 .service-card { padding: 19px; display:flex; flex-direction:column; }
+.advisor-v2 .service-card h3 { text-align:left; font-family:var(--v2-title); }
+.advisor-v2 .service-card details { flex:1; }
+.advisor-v2 .service-card summary { min-height:32px; }
+.advisor-v2 .service-cta { justify-content:flex-start; text-align:left; min-height:44px; align-items:center; }
+.advisor-v2 .ttd-advisor-coverage, .advisor-v2 .ttd-advisor-booking, .advisor-v2 .closing-card { width:100%; }
+.advisor-v2 .closing-card {
+  padding:24px 14px; margin-bottom: 23px; gap: 12px;
+  background: var(--surface); border:1px solid var(--line);
+}
+.advisor-v2 .closing-card .social-row { margin-top:0; }
+.advisor-v2 .closing-card :is(.social-btn,.card-utility-btn) {
+  color:var(--ink); background:var(--paper); border:1px solid var(--line); min-height:44px;
+}
+.advisor-v2 footer { width: min(calc(100% - 28px), var(--v2-width)); margin: 0 auto 16px; border-radius:26px; padding-bottom:76px; }
+.advisor-v2 .floating-whatsapp { display:none; }
+.advisor-v2 .v2-dock {
+  position:fixed; z-index:35; left:50%; bottom:calc(12px + env(safe-area-inset-bottom));
+  transform:translateX(-50%); width:max-content; max-width:calc(100% - 26px);
+  display:grid; justify-items:center;
+}
+.advisor-v2 .v2-contact-toggle, .advisor-v2 .v2-contact-menu button {
+  cursor:pointer; min-height:44px; color:#fff; font:700 .9rem/1.2 var(--font-ui);
+}
+.advisor-v2 .v2-contact-toggle {
+  border:1px solid #d9bf80; padding:10px 22px; border-radius:99px; background:#102844;
+  box-shadow:0 8px 24px #0011204d;
+}
+.advisor-v2 .v2-contact-menu {
+  order:-1; display:grid; grid-template-columns:repeat(2,minmax(110px,1fr)); gap:5px;
+  margin-bottom:6px; padding:7px; border-radius:16px; border:1px solid #ffffff30;
+  background:#102844; box-shadow:0 10px 30px #00112055;
+}
+.advisor-v2 .v2-contact-menu button { border:0; border-radius:10px; background:#ffffff12; padding:8px; }
+.advisor-v2 .v2-contact-menu button:first-child { background:#147b40; }
+.advisor-v2 :is(.v2-tabs,.v2-dock) :focus-visible { outline:2px solid #c9a961; outline-offset:2px; }
+.advisor-v2.profile-loading :is(.v2-tabs,.v2-dock,.ttd-advisor-coverage,.ttd-advisor-booking) { visibility:hidden; }
+@media(max-width:480px) {
+  .advisor-v2 .v2-page { margin-top:12px; }
+  .advisor-v2 .hero { border-radius:22px; }
+  .advisor-v2 .hero #brand-logo { max-height:46px; }
+  .advisor-v2.vi4-advisor #vi4-advisor-stage { margin-top:-8px; }
+}
+@media(prefers-reduced-motion:reduce) { html:has(.advisor-v2) { scroll-behavior:auto; } }
