@@ -206,7 +206,7 @@ html[data-theme="dark"] .advisor-v2 .v2-tabs a[aria-current] { background:var(--
     font-size:clamp(.47rem,2.05vw,.57rem); padding:4px 7px; letter-spacing:.08em;
   }
   .advisor-v2 .trust-strip {
-    display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:center;
+    display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.23fr) minmax(0,1fr); align-items:center;
     width:100%; max-width:420px; gap:4px;
   }
   .advisor-v2 .trust-strip > span {
