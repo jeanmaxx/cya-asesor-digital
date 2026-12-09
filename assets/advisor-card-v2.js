@@ -134,6 +134,9 @@
       const section = document.getElementById(link.hash.slice(1));
       if (section && section.getBoundingClientRect().top <= threshold) current = link;
     }
+    if (scrollY > 0 && document.documentElement.scrollHeight - (scrollY + innerHeight) <= 4) {
+      current = navLinks.at(-1);
+    }
     for (const link of navLinks) {
       if (link === current) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
