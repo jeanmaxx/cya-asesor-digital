@@ -20,7 +20,7 @@ function button(){
 
 async function duplicateAdvisor(card){
   const slug=esc(card.querySelector('code')?.textContent);if(!slug)return;
-  if(!confirm('Se creará una copia en borrador con el mismo diseño, servicios y paquete. Las analíticas y accesos no se copiarán. ¿Continuar?'))return;
+  if(!confirm('Se creará una copia en borrador con el mismo diseño, servicios, cobertura por ciudades y paquete. Las analíticas y accesos no se copiarán. ¿Continuar?'))return;
   const b=card.querySelector('.duplicate-card-btn');if(b){b.disabled=true;b.textContent='Duplicando…'}
   try{
     const {data:src,error:qe}=await supabase.from('advisor_profiles').select('id').eq('slug',slug).maybeSingle();if(qe||!src)throw qe||new Error('No se encontró la tarjeta.');

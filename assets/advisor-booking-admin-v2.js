@@ -36,8 +36,8 @@ function groupRows(){
   root.replaceChildren();
   if(!map.size){root.innerHTML='<p class="ttd-empty">Aún no hay estados configurados. Selecciona «Agregar estado» para comenzar.</p>';return}
   [...map.entries()].sort(([a],[b])=>a.localeCompare(b,'es')).forEach(([state,list])=>{
-    const group=document.createElement('section');group.className='ttd-state-group';group.dataset.stateName=state;
-    group.innerHTML=`<div class="ttd-state-head"><strong>${esc(state)}</strong><span>${list.length} municipio${list.length===1?'':'s'}</span></div><div class="ttd-state-list"></div><div class="ttd-admin-actions"><button class="secondary-btn ttd-add-city-in-state" type="button">+ Agregar ciudad o municipio</button></div>`;
+    const group=document.createElement('section');group.className='ttd-state-group is-collapsed';group.dataset.stateName=state;
+    group.innerHTML=`<div class="ttd-state-head" aria-expanded="false"><strong>${esc(state)}</strong><span>${list.length} municipio${list.length===1?'':'s'}</span></div><div class="ttd-state-list"></div><div class="ttd-admin-actions"><button class="secondary-btn ttd-add-city-in-state" type="button">+ Agregar ciudad o municipio</button></div>`;
     group.querySelector('.ttd-add-city-in-state').addEventListener('click',()=>{
       const row=addLocationRow({state,allowed_modes:['in_person','phone','video','whatsapp'],is_active:true,appointment_enabled:true});
       selectCoverageState(state);
