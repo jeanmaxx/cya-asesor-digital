@@ -111,7 +111,7 @@
     updateScroll();
   }
 
-  function mobileDockNeeded() {
+  function mobileCenteredDockNeeded() {
     const top = window.visualViewport?.offsetTop || 0;
     const bottom = top + (window.visualViewport?.height || innerHeight);
     // Keep the shortcut off the introduction/form and out of the way of the contact list.
@@ -128,9 +128,11 @@
 
   function updateScroll() {
     if (body.classList.contains('profile-loading') || !nav.isConnected) return;
-    const showDock = !!actionTarget('whatsapp-primary') && (!mobileLayout?.matches || mobileDockNeeded());
+    const showDock = !!actionTarget('whatsapp-primary');
+    const mode = mobileLayout?.matches && !mobileCenteredDockNeeded() ? 'compact' : 'centered';
     if (dock.hidden === showDock) dock.hidden = !showDock;
-    if (!showDock && !menu.hidden) setMenu(false);
+    if ((!showDock || dock.dataset.mode !== mode) && !menu.hidden) setMenu(false);
+    if (dock.dataset.mode !== mode) dock.dataset.mode = mode;
     const threshold = Math.max(100, nav.getBoundingClientRect().bottom + 32);
     let current = navLinks[0];
     for (const link of navLinks) {
