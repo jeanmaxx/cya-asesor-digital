@@ -21,6 +21,19 @@
   new MutationObserver(checkPortrait).observe(portrait, { attributes: true, attributeFilter: ['src'] });
   checkPortrait();
 
+  const composer = document.querySelector('.v2-composer');
+  const composeForm = document.getElementById('v2-message-form');
+  const messageField = document.getElementById('v2-message');
+  const submit = composeForm.querySelector('button[type="submit"]');
+  const chatPortrait = document.getElementById('v2-chat-portrait');
+  const topicContainer = document.querySelector('.v2-topics');
+  const serviceAppearance = {
+    'retiro-desempleo': ['retire', 'Retiro por desempleo'],
+    'pension-imss': ['pension', 'Pensión IMSS'],
+    ppr: ['ppr', 'Plan Personal de Retiro'],
+    'inconsistencias-imss': ['imss', 'Inconsistencias IMSS']
+  };
+  let serviceSignature = '';
   const coverageLink = nav.querySelector('[href="#cobertura"]');
   const navLinks = Array.from(nav.querySelectorAll('a'));
 
@@ -37,12 +50,73 @@
     return target;
   }
 
+  function getWhatsApp() {
+    try {
+      const url = new URL(primary.href);
+      if (url.origin === 'https://wa.me' && /^\/\d{8,15}$/.test(url.pathname)) return url;
+    } catch {}
+    return null;
+  }
+
+  function updateSend() {
+    submit.disabled = !messageField.value.trim() || !getWhatsApp();
+  }
+
+  function syncServices() {
+    const entries = [...document.querySelectorAll('#service-grid .service-card')];
+    const signature = entries.map(card => card.id + ':' + (card.querySelector('.service-cta')?.href || '')).join('|');
+    for (const card of entries) {
+      const style = serviceAppearance[card.id];
+      const template = style && document.getElementById('v2-icon-' + style[0]);
+      if (!template || card.querySelector('.v2-service-icon')) continue;
+      const wrapper = document.createElement('div');
+      wrapper.className = 'v2-service-icon';
+      wrapper.append(template.content.cloneNode(true));
+      card.prepend(wrapper);
+    }
+    if (signature === serviceSignature) return;
+    serviceSignature = signature;
+    const chips = entries.flatMap(card => {
+      const style = serviceAppearance[card.id];
+      if (!style || !card.querySelector('.service-cta')) return [];
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = style[1];
+      button.addEventListener('click', () => {
+        if (!messageField.value.trim()) {
+          messageField.value = 'Hola, me interesa ' + style[1] + '. ';
+          messageField.setSelectionRange(messageField.value.length, messageField.value.length);
+        }
+        messageField.focus();
+        updateSend();
+      });
+      return [button];
+    });
+    topicContainer.replaceChildren(...chips);
+  }
+
+  portrait.addEventListener('load', () => {
+    if (portrait.naturalWidth && chatPortrait.src !== portrait.src) chatPortrait.src = portrait.src;
+  });
+  messageField.addEventListener('input', updateSend);
+  composeForm.addEventListener('submit', event => {
+    event.preventDefault();
+    const url = getWhatsApp();
+    const message = messageField.value.trim();
+    if (!url || !message) return;
+    url.searchParams.set('text', message);
+    window.open(url.href, '_blank', 'noopener,noreferrer');
+  });
+
   function updateAfterRender() {
     if (body.classList.contains('profile-loading') || !nav.isConnected) return;
     const coverage = document.querySelector('.ttd-advisor-coverage');
     if (coverage && coverage.id !== 'cobertura') coverage.id = 'cobertura';
     coverageLink.hidden = !coverage;
-    for (const button of menu.querySelectorAll('[data-contact-action]')) {
+    composer.hidden = !getWhatsApp();
+    updateSend();
+    syncServices();
+    for (const button of document.querySelectorAll('[data-contact-action]')) {
       button.hidden = !actionTarget(button.dataset.contactAction);
     }
     updateScroll();
@@ -50,7 +124,7 @@
 
   function updateScroll() {
     if (body.classList.contains('profile-loading') || !nav.isConnected) return;
-    const showDock = !!actionTarget('whatsapp-primary') && primary.getBoundingClientRect().bottom < 0;
+    const showDock = !!actionTarget('whatsapp-primary');
     dock.hidden = !showDock;
     if (!showDock && !menu.hidden) setMenu(false);
     const threshold = Math.max(100, nav.getBoundingClientRect().bottom + 32);
@@ -66,12 +140,16 @@
     }
   }
 
-  toggle.addEventListener('click', () => setMenu(menu.hidden));
-  menu.addEventListener('click', event => {
+  toggle.addEventListener('click', () => {
+    setMenu(menu.hidden);
+    if (!menu.hidden) menu.querySelector('button:not([hidden])')?.focus();
+  });
+  menu.querySelector('.v2-dock-close').addEventListener('click', () => setMenu(false, true));
+  document.addEventListener('click', event => {
     const action = event.target.closest('[data-contact-action]');
     const target = action && actionTarget(action.dataset.contactAction);
     if (!target) return;
-    setMenu(false, true);
+    if (menu.contains(action)) setMenu(false, true);
     target.click();
   });
   document.addEventListener('click', event => {
@@ -93,6 +171,7 @@
   });
   addEventListener('scroll', updateScroll, { passive: true });
   addEventListener('resize', updateScroll);
+  if (portrait.complete && portrait.naturalWidth) chatPortrait.src = portrait.src;
   if (window.ResizeObserver) new ResizeObserver(queueUpdate).observe(hero);
   updateAfterRender();
 })();

@@ -52,7 +52,8 @@ function vcardText(){
   const lines=['BEGIN:VCARD','VERSION:3.0',`N:${escV(last)};${escV(first)};;;`,`FN:${escV(full)}`,`ORG:${escV(org)}`,`TITLE:${escV(title)}`];
   if(phone)lines.push(`TEL;TYPE=CELL,VOICE:${escV(phone)}`);
   lines.push(`URL:${escV(cardUrl())}`);
-  if(profile?.instagram_url)lines.push(`URL;TYPE=Instagram:${escV(profile.instagram_url)}`);
+  const instagramUrl=document.getElementById('instagram-link')?.dataset.profileUrl||profile?.instagram_url;
+  if(instagramUrl)lines.push(`URL;TYPE=Instagram:${escV(instagramUrl)}`);
   if(profile?.facebook_url)lines.push(`URL;TYPE=Facebook:${escV(profile.facebook_url)}`);
   lines.push('END:VCARD');return lines.join('\r\n');
 }
@@ -69,5 +70,11 @@ function injectUtilities(){const social=document.querySelector('.social-row');if
 
 function bindAnalytics(){document.addEventListener('click',e=>{const el=e.target.closest('a,button');if(!el)return;if(el.matches('#whatsapp-primary,#whatsapp-closing,#floating-whatsapp'))track('whatsapp_click',{placement:el.id});else if(el.matches('#call-link'))track('call_click');else if(el.matches('#instagram-link'))track('instagram_click');else if(el.matches('#facebook-link'))track('facebook_click');else if(el.matches('.service-cta')){const card=el.closest('.service-card');track('service_click',{service_key:card?.id||'',service_title:card?.querySelector('h3')?.innerText||''});track('whatsapp_click',{placement:'service',service_key:card?.id||''})}},true)}
 
-async function init(){await fetchContext();injectUtilities();bindAnalytics();await track('page_view',{path:location.pathname})}
+async function renderInlineQr(){
+  const canvas=document.getElementById('v2-inline-qr');
+  if(!canvas||!profile||!has('nfc_qr'))return;
+  await QRCode.toCanvas(canvas,cardUrl('qr'),{width:148,margin:2,color:{dark:'#091c32',light:'#ffffff'},errorCorrectionLevel:'M'});
+  canvas.parentElement.hidden=false;
+}
+async function init(){await fetchContext();injectUtilities();bindAnalytics();renderInlineQr().catch(()=>{});await track('page_view',{path:location.pathname})}
 init().catch(()=>{});
