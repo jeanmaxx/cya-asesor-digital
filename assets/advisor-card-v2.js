@@ -7,20 +7,6 @@
   const menu = document.getElementById('v2-contact-menu');
   const primary = document.getElementById('whatsapp-primary');
   const portrait = document.getElementById('advisor-photo');
-  const backupPortrait = '/assets/asesor-v2-emmanuel.jpg';
-  function restorePortrait() {
-    if (portrait.getAttribute('src') !== backupPortrait) portrait.src = backupPortrait;
-  }
-  // The profile photo takes priority; use the supplied portrait if its storage object is missing.
-  portrait.addEventListener('error', restorePortrait);
-  function checkPortrait() {
-    const src = portrait.getAttribute('src') || '';
-    if (src.endsWith('/profile-1789201550779.jpg') ||
-        (portrait.complete && !portrait.naturalWidth)) restorePortrait();
-  }
-  new MutationObserver(checkPortrait).observe(portrait, { attributes: true, attributeFilter: ['src'] });
-  checkPortrait();
-
   const composer = document.querySelector('.v2-composer');
   const composeForm = document.getElementById('v2-message-form');
   const messageField = document.getElementById('v2-message');

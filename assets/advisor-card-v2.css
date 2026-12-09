@@ -24,14 +24,37 @@ html[data-theme="dark"] body.advisor-v2 {
 }
 .advisor-v2 .hero > :not(.hero__glow) { position:relative; z-index:1; }
 .advisor-v2 .hero-top { width:100%; justify-content:flex-end; min-height:44px; }
-.advisor-v2 .hero .brand-lockup { max-width:100%; align-items:center; flex-wrap:nowrap; gap:9px; }
-.advisor-v2 .hero #brand-logo { height:44px !important; width:auto !important; max-width:min(30vw,108px) !important; }
+/* Match the sizes configured on the active card; only the seal is smaller. */
+.advisor-v2 .hero .brand-lockup {
+  max-width:100%; align-items:center; justify-content:center; flex-wrap:nowrap; gap:clamp(8px,2vw,18px);
+}
+.advisor-v2 .hero #brand-logo {
+  height:var(--vi4-logo-d,120px) !important; width:auto !important;
+  max-width:min(42vw,190px) !important; object-fit:contain !important;
+}
+.advisor-v2 .hero #ally-label {
+  flex:none; color:var(--v2-gold); font-size:.68rem; font-weight:700; line-height:1.38;
+  letter-spacing:.095em; border:1px solid #c9a96180; border-radius:999px; padding:6px 10px;
+  text-align:right; white-space:pre-line;
+}
 .advisor-v2 .hero .portrait-wrap { margin:12px auto 0 !important; }
 .advisor-v2.vi4-advisor #vi4-advisor-stage {
   flex-direction:column !important; justify-content:center !important;
-  gap:4px !important; margin:-22px auto 8px; width:calc(100% - 42px);
+  gap:8px !important; margin:-24px auto 12px; width:100%;
 }
-.advisor-v2.vi4-advisor #vi4-advisor-stage .portrait-wrap { width:116px !important; height:116px !important; }
+.advisor-v2 .hero-top { z-index:3 !important; pointer-events:none; }
+.advisor-v2 .hero-top > * { pointer-events:auto; }
+.advisor-v2.vi4-advisor #vi4-advisor-stage .portrait-wrap {
+  width:var(--vi4-photo-d,220px) !important; height:var(--vi4-photo-d,220px) !important;
+}
+@media(max-width:760px) {
+  .advisor-v2 .hero #brand-logo {
+    height:var(--vi4-logo-m,64px) !important; max-width:min(34vw,145px) !important;
+  }
+  .advisor-v2.vi4-advisor #vi4-advisor-stage .portrait-wrap {
+    width:var(--vi4-photo-m,168px) !important; height:var(--vi4-photo-m,168px) !important;
+  }
+}
 .advisor-v2 .hero .eyebrow { margin:10px 0 6px; color:#e2c789; }
 .advisor-v2 .hero h1 { font:700 clamp(1.68rem,5vw,2.35rem)/1.08 var(--v2-title); letter-spacing:-.015em; }
 .advisor-v2 .hero h1 span { display:block; }
@@ -175,8 +198,8 @@ html[data-theme="dark"] .advisor-v2 .v2-tabs a[aria-current] { background:var(--
 @media(max-width:480px) {
   .advisor-v2 .v2-page { margin-top:12px; }
   .advisor-v2 .hero { border-radius:22px; }
-  .advisor-v2 .hero #brand-logo { max-height:34px; }
-  .advisor-v2.vi4-advisor #vi4-advisor-stage { margin-top:-8px; }
+  .advisor-v2 .hero #ally-label { font-size:.61rem; padding:5px 8px; }
+  .advisor-v2.vi4-advisor #vi4-advisor-stage { margin-top:1px; }
   .advisor-v2 .v2-hero-actions .btn--whatsapp { flex-basis:100%; }
 }
 @media(prefers-reduced-motion:reduce) { html:has(.advisor-v2) { scroll-behavior:auto; } }
