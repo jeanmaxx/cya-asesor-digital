@@ -13,7 +13,13 @@
   }
   // The profile photo takes priority; use the supplied portrait if its storage object is missing.
   portrait.addEventListener('error', restorePortrait);
-  if (portrait.complete && !portrait.naturalWidth) restorePortrait();
+  function checkPortrait() {
+    const src = portrait.getAttribute('src') || '';
+    if (src.endsWith('/profile-1789201550779.jpg') ||
+        (portrait.complete && !portrait.naturalWidth)) restorePortrait();
+  }
+  new MutationObserver(checkPortrait).observe(portrait, { attributes: true, attributeFilter: ['src'] });
+  checkPortrait();
 
   const coverageLink = nav.querySelector('[href="#cobertura"]');
   const navLinks = Array.from(nav.querySelectorAll('a'));
