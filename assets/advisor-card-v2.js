@@ -90,7 +90,8 @@
     const url = getWhatsApp();
     const message = messageField.value.trim();
     if (!url || !message) return;
-    url.searchParams.set('text', message);
+    const intro = '*Hola, estaba viendo tu tarjeta digital y me surgió una duda:*';
+    url.searchParams.set('text', `${intro}\n\n${message}`);
     window.open(url.href, '_blank', 'noopener,noreferrer');
   });
 
