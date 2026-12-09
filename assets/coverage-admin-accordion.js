@@ -47,11 +47,7 @@ function enhance(){
   const root=document.getElementById('ttd-locations-admin');if(!root)return;
   let groups=getGroups(root);if(!groups.length)return;
   groups=ensureOrder(root,groups);
-  let activeState=root.dataset.coverageActiveState;
-  if(activeState!==''&&!groups.some(g=>stateName(g)===activeState)){
-    activeState=stateName(groups[0]);
-    root.dataset.coverageActiveState=activeState;
-  }
+  const activeState=root.dataset.coverageActiveState||'';
   groups.forEach(g=>{decorateGroup(g);setOpen(g,stateName(g)===activeState)});
 }
 function schedule(){if(scheduled)return;scheduled=true;requestAnimationFrame(()=>setTimeout(enhance,0))}
