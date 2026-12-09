@@ -23,6 +23,7 @@ Las rutas heredadas permanecen compatibles durante la migración para no romper 
 
 ## Superficies públicas actuales
 - Tarjetas personales: `/asesores/?asesor=<slug>` — ruta pública heredada que se conserva por compatibilidad.
+- Versión personal ALVA SD: `/asesores/alva-sd/` — independiente, por enlace directo, sin sustituir las versiones de Casillas y Asociados.
 - Barberías: `/barberias/?negocio=<slug>`.
 - Otros negocios: `/otros/?negocio=<slug>`.
 

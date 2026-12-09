@@ -26,3 +26,8 @@
   Cache-Control: no-cache, no-store, must-revalidate
 /asesores/v2/
   X-Robots-Tag: noindex, follow
+
+/asesores/alva-sd
+  X-Robots-Tag: noindex, nofollow
+/asesores/alva-sd/*
+  X-Robots-Tag: noindex, nofollow
