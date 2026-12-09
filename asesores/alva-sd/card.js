@@ -33,7 +33,7 @@ form.addEventListener('submit', (event) => {
     message.reportValidity();
     return;
   }
-  const origin = '*Hola, Emmanuel. Vi tu tarjeta digital de ALVA SD.*';
+  const origin = '*Hola, equipo de ALVA SD. Vi su tarjeta digital.*';
   const text = [origin, topic ? 'Me interesa: ' + topic + '.' : '', body].filter(Boolean).join('\n\n');
   location.assign('https://wa.me/524463349810?text=' + encodeURIComponent(text));
 });
