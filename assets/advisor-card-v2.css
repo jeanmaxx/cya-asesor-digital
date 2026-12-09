@@ -207,7 +207,8 @@ html[data-theme="dark"] .advisor-v2 .v2-tabs a[aria-current] { background:var(--
   }
   .advisor-v2.vi4-advisor #vi4-advisor-stage .brand-lockup[hidden] { display:none !important; }
   .advisor-v2 .hero #brand-logo {
-    height:clamp(42px,12vw,54px) !important; max-width:31vw !important;
+    height:clamp(52px,15.5vw,64px) !important; max-width:32vw !important;
+    margin-inline-start:min(4vw,18px);
   }
   .advisor-v2 .hero #ally-label {
     font-size:clamp(.47rem,2.05vw,.57rem); padding:4px 7px; letter-spacing:.08em;
